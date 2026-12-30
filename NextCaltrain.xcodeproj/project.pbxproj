@@ -34,6 +34,7 @@
 		B13E06C226AC4C78B867A5F3 /* AppStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F21841F39E953A017B9354 /* AppStyle.swift */; };
 		BB15CE4657EF930BB4216E22 /* TripViewModelSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A75B4E3671CB871E62291A6E /* TripViewModelSpec.swift */; };
 		BCDBDAA9E68979F53FDFB419 /* TripListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004781BE584AA5BC7EF6C67 /* TripListView.swift */; };
+		C443F93D7A8F6F8BD852E03E /* StationIds.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED46E5FE758BE78653CB1A05 /* StationIds.swift */; };
 		C47EC8D3CF82C4C15A6AD1E6 /* CaltrainServiceSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB6A0C8E0723AF0BB1830F6 /* CaltrainServiceSpec.swift */; };
 		CF80DACB2D09F5A40297DFCC /* TripViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 207F7AEDB53721B1D75F05B2 /* TripViewModel.swift */; };
 		E48BFFC549DC1A5660CF36B4 /* NextCaltrainApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B64043D1B2AC8C3C22F71CE /* NextCaltrainApp.swift */; };
@@ -79,6 +80,7 @@
 		CBB6A0C8E0723AF0BB1830F6 /* CaltrainServiceSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaltrainServiceSpec.swift; sourceTree = "<group>"; };
 		CF91C9952A33108B634F950C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		D46E1BD02B4E8363795FD3AA /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		ED46E5FE758BE78653CB1A05 /* StationIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationIds.swift; sourceTree = "<group>"; };
 		F004781BE584AA5BC7EF6C67 /* TripListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripListView.swift; sourceTree = "<group>"; };
 		F6F7DD95FCEAFD0D2923CB2E /* StationPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationPickerView.swift; sourceTree = "<group>"; };
 		F7D79D992644B8A46DCD2F21 /* AlertFeedSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertFeedSpec.swift; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 				CF91C9952A33108B634F950C /* HomeView.swift */,
 				9B64043D1B2AC8C3C22F71CE /* NextCaltrainApp.swift */,
 				448FC33B8E93A4C5386761F0 /* ServiceAlert.swift */,
+				ED46E5FE758BE78653CB1A05 /* StationIds.swift */,
 				F6F7DD95FCEAFD0D2923CB2E /* StationPickerView.swift */,
 				4E911FDC405B95A5F919E6FB /* StationSelectionView.swift */,
 				113A6C3F729D755E18221167 /* TripDetailView.swift */,
@@ -278,6 +281,7 @@
 				990DEFBD79E3AAEE1D464449 /* HomeView.swift in Sources */,
 				E48BFFC549DC1A5660CF36B4 /* NextCaltrainApp.swift in Sources */,
 				A03E2ECEFB3DBAF0CFD85CB3 /* ServiceAlert.swift in Sources */,
+				C443F93D7A8F6F8BD852E03E /* StationIds.swift in Sources */,
 				AC294BA314A83031604712C5 /* StationPickerView.swift in Sources */,
 				A57826919C18826C8DD6EE9F /* StationSelectionView.swift in Sources */,
 				5DB330494608AF4A74C2A45A /* TripDetailView.swift in Sources */,
