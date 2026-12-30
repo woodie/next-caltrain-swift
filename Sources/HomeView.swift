@@ -2,6 +2,8 @@ import SwiftUI
 
 struct HomeView: View {
     @ObservedObject var viewModel: TripViewModel
+    @StateObject private var alertFeed = AlertFeed()
+    @Environment(\.scenePhase) private var scenePhase
     @State private var blinkOn: Bool = true
     @State private var showTripList: Bool = false
     @State private var showStationSelection: Bool = false
@@ -44,6 +46,10 @@ struct HomeView: View {
         if viewModel.swapped || isSelectedPast { return .calSwapped }
         if isSelectedDeparting { return .calDepart }
         return .calArrive
+    }
+
+    var alertText: String {
+        ServiceAlert.text(alertFeed.alerts, trip: selectedTrip, swapped: viewModel.swapped)
     }
 
     var line1: String {
@@ -123,6 +129,13 @@ struct HomeView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
 
+                if !alertText.isEmpty {
+                    AlertStrip(text: alertText)
+                        .id(alertText)
+                        .padding(.top, 8)
+                        .allowsHitTesting(false)
+                }
+
                 Spacer()
             }
 
@@ -153,6 +166,12 @@ struct HomeView: View {
         }
         .navigationBarHidden(true)
         .navigationBarBackButtonHidden(true)
+        .task(id: scenePhase) {
+            while scenePhase == .active && !Task.isCancelled {
+                await alertFeed.refreshIfDue()
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
     }
 
     private var circleContent: some View {
