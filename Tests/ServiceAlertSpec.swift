@@ -32,7 +32,7 @@ final class ServiceAlertSpec: AsyncSpec {
                     let alerts = try await ServiceAlert.fetchFromNetwork(session: fakeSession)
                     let period = Date(timeIntervalSince1970: 1000)..<Date(timeIntervalSince1970: 2000)
                     expect(alerts).to(equal([
-                        ServiceAlert(trainIds: [805], text: "Train 805 is running late.", periods: [period])
+                        ServiceAlert(trainIds: [805], stopIds: [], text: "Train 805 is running late.", periods: [period])
                     ]))
                 }
             }
@@ -47,7 +47,31 @@ final class ServiceAlertSpec: AsyncSpec {
             }
 
             context("with an alert for a station") {
-                beforeEach { entity = #"{"AgencyId":"CT","StopId":"san_mateo"}"# }
+                beforeEach {
+                    header = "Board on the southbound tracks."
+                    entity = #"{"AgencyId":"CT"},{"AgencyId":"CT","StopId":"palo_alto"}"#
+                }
+
+                it("has the station id") {
+                    let alerts = try await ServiceAlert.fetchFromNetwork(session: fakeSession)
+                    expect(alerts.first?.stopIds).to(equal(["palo_alto"]))
+                }
+            }
+
+            context("with a station notice that names a train") {
+                beforeEach { entity = #"{"AgencyId":"CT","StopId":"palo_alto"}"# }
+
+                it("leaves it out") {
+                    let alerts = try await ServiceAlert.fetchFromNetwork(session: fakeSession)
+                    expect(alerts).to(beEmpty())
+                }
+            }
+
+            context("with a notice for most stations") {
+                beforeEach {
+                    header = "Arrive early."
+                    entity = stationIds.values.map { #"{"AgencyId":"CT","StopId":"\#($0[0])"}"# }.joined(separator: ",")
+                }
 
                 it("leaves it out") {
                     let alerts = try await ServiceAlert.fetchFromNetwork(session: fakeSession)
@@ -70,7 +94,10 @@ final class ServiceAlertSpec: AsyncSpec {
 
             func alert(_ trainIds: [Int], _ text: String, from start: Double? = nil, to end: Double = 0) -> ServiceAlert {
                 let periods = start.map { [Date(timeIntervalSince1970: $0)..<Date(timeIntervalSince1970: end)] }
-                return ServiceAlert(trainIds: trainIds, text: text, periods: periods ?? [])
+                return ServiceAlert(trainIds: trainIds, stopIds: [], text: text, periods: periods ?? [])
+            }
+            func stationAlert(_ stopId: String, _ text: String) -> ServiceAlert {
+                ServiceAlert(trainIds: [], stopIds: [stopId], text: text, periods: [])
             }
             func trip(_ trainIds: Int..., isFuture: Bool = false) -> Trip {
                 let legs = trainIds.map { Leg(trainId: $0, station: "Palo Alto", depart: 480) }
@@ -104,6 +131,24 @@ final class ServiceAlertSpec: AsyncSpec {
                 beforeEach { selected = trip(805, 503) }
 
                 it("is both alerts") { expect(text).to(equal("503 runs ahead of 105 • 805 is late")) }
+            }
+
+            context("with an alert for the origin") {
+                beforeEach { alerts = [stationAlert("palo_alto", "Board southbound")] }
+
+                it("is that alert") { expect(text).to(equal("Board southbound")) }
+            }
+
+            context("with an alert for one of the origin's platforms") {
+                beforeEach { alerts = [stationAlert("70171", "Board southbound")] }
+
+                it("is that alert") { expect(text).to(equal("Board southbound")) }
+            }
+
+            context("with an alert for another station") {
+                beforeEach { alerts = [stationAlert("san_mateo", "No elevator")] }
+
+                it("is empty") { expect(text).to(beEmpty()) }
             }
 
             context("for tomorrow's train with the same number") {
